@@ -1,0 +1,69 @@
+{
+    "$schema": "https://getcomposer.org/schema.json",
+    "name": "laravelsecurityaudit/laravel-ai-circuit-breaker",
+    "description": "An abuse firewall for AI endpoints: detect runaway agent loops within a request, and open a circuit on a per-tenant spend anomaly, before a self-recursing agent drains the API budget. Security-framed, not just rate limiting.",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Andrei Artiushenko",
+            "homepage": "https://laravelsecurityaudit.com"
+        }
+    ],
+    "homepage": "https://github.com/laravelsecurityaudit/laravel-ai-circuit-breaker",
+    "support": {
+        "issues": "https://github.com/laravelsecurityaudit/laravel-ai-circuit-breaker/issues",
+        "source": "https://github.com/laravelsecurityaudit/laravel-ai-circuit-breaker"
+    },
+    "keywords": [
+        "laravel",
+        "ai",
+        "llm",
+        "security",
+        "circuit-breaker",
+        "abuse",
+        "cost"
+    ],
+    "require": {
+        "php": "^8.2",
+        "guzzlehttp/guzzle": "^7.8",
+        "illuminate/contracts": "^12.0 || ^13.0",
+        "illuminate/http": "^12.0 || ^13.0",
+        "illuminate/support": "^12.0 || ^13.0",
+        "psr/http-message": "^1.1 || ^2.0"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.0",
+        "laravel/pint": "^1.27",
+        "mockery/mockery": "^1.6",
+        "orchestra/testbench": "^10.0 || ^11.0",
+        "phpunit/phpunit": "^11.5 || ^12.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "LaravelSecurityAudit\\CircuitBreaker\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "LaravelSecurityAudit\\CircuitBreaker\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "LaravelSecurityAudit\\CircuitBreaker\\CircuitBreakerServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "analyse": "phpstan analyse",
+        "format": "pint",
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
